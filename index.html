@@ -852,17 +852,17 @@ const hdr=$('.hdr'),hero=$('.hero'),mo=$('#eskiz'),calcSec=$('#raschet');
 function onHdr(){hdr.classList.toggle('solid',scrollY>hero.offsetHeight-60);document.body.classList.toggle('past',scrollY>hero.offsetHeight*.55)}
 
 /* ---------- данные ---------- */
-const COLS={graphite:['графит','#3b3c3e'],white:['белый','#efefec'],grey:['серый','#8a8b88'],navy:['тёмно-синий','#23324a'],sage:['шалфей','#8f9c84'],oak:['дуб','#a87a4c']};
+const COLS={graphite:['графит','#3b3c3e'],black:['чёрный','#1b1b1d'],white:['белый','#efefec'],grey:['серый','#8a8b88'],navy:['тёмно-синий','#23324a'],sage:['шалфей','#8f9c84'],oak:['дуб','#a87a4c']};
 const MAT={ldsp:{n:'ЛДСП',p:[18,26]},mdf:{n:'МДФ в плёнке',p:[26,36]},enamel:{n:'МДФ эмаль',p:[42,58]},solid:{n:'массив',p:[55,75]}};
 const TOPS={ldsp:{n:'ЛДСП под дуб',p:[0,0],f:'url(#p-ldsp)',c:'#b88a58',g:{color:'#b08c66',kind:'oak'}},compact:{n:'компакт-плита',p:[6,9],f:'#303032',c:'#303032',g:{color:'#303032',kind:'compact'}},stone:{n:'искусственный камень',p:[14,20],f:'url(#p-stone)',c:'#e8e5df',g:{color:'#e8e5df',kind:'stone'}},quartz:{n:'кварц',p:[22,30],f:'url(#p-quartz)',c:'#f4f2ee',g:{color:'#f1efea',kind:'quartz'}}};
 const HD={none:{n:'без ручек',k:[1.04,1.08]},profile:{n:'профиль',k:[1.06,1.1]},bar:{n:'скобы',k:[1,1]}};
 const SH={line:{n:'Прямая кухня',c:[0,0],sides:['a']},L:{n:'Угловая кухня',c:[8,12],sides:['a','b']},U:{n:'П-образная кухня',c:[16,24],sides:['b','a','c']},I:{n:'Кухня с островом',c:[18,26],sides:['a'],isl:1}};
 const LIM={a:[1.8,6],b:[1.2,4],c:[1.2,4]};
-const S={shape:'L',a:3.2,b:2.4,c:2.4,mat:'mdf',low:'graphite',up:'white',top:'ldsp',hd:'none'};
+const S={shape:'L',a:3.2,b:2.4,c:2.4,mat:'mdf',low:'graphite',up:'black',top:'ldsp',hd:'none'};
 const finOf=(mat,col)=>col==='oak'||mat==='solid'?'wood':mat==='enamel'?'enamel':'film';
 const kCfg=()=>({layout:{line:'straight',L:'corner',U:'u',I:'island'}[S.shape],lengths:S.shape==='L'?[S.a,S.b]:S.shape==='U'?[S.b,S.a,S.c]:[S.a],
   facade:{color:COLS[S.low][1],finish:finOf(S.mat,S.low)},upper:{color:COLS[S.up][1],finish:finOf(S.mat,S.up)},top:TOPS[S.top].g,handles:S.hd,uppers:true});
-const MCFG={layout:'corner',lengths:[3.2,2.4],facade:{color:'#3b3c3e',finish:'film'},upper:{color:'#efefec',finish:'plastic'},top:{color:'#b08c66',kind:'oak'},handles:'none',uppers:true};
+const MCFG={layout:'corner',lengths:[3.2,2.4],facade:{color:'#3b3c3e',finish:'film'},upper:{color:'#1b1b1d',finish:'plastic'},top:{color:'#b08c66',kind:'oak'},handles:'none',uppers:true};
 const PRE={...MCFG,layout:'straight',lengths:[3.2]};
 
 /* ---------- 3D: один canvas на страницу ---------- */
